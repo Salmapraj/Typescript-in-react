@@ -1,34 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Button from "./components/Button"
+import Button1 from "./components/Button1"
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
+  // const a=5;
+  // const b=3;
+  const onclick=()=>{console.log('hello')}
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div>
+      <Button btnName="click me" fontsize={50} pill={[true,false]} content="red" textcolor="red" backgroundColor="green"/>
+  
+      {/* if we want to pass objet as prop */}
+      <Button1 
+      personalInfo={{ name:'salma', age:22}}
+      address="thimi"
+
+      borderRadius={{lefttop:5, rightt:10  , leftb:2, rightb:8}}   //object ad prop
+      Onclick={onclick}
+    onsubmit={(a:number):number=>{return a}}
+      />
+    
+    </div>
   )
 }
 
